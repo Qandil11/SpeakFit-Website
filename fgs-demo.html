@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SpeakFit Foreground Service Demo</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+    <style>
+      .demo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      .demo-shot {
+        background: #ffffff;
+        border-radius: 28px;
+        box-shadow: 0 18px 45px rgba(12, 55, 47, 0.12);
+        padding: 1rem;
+        text-align: center;
+      }
+
+      .demo-shot img {
+        width: 100%;
+        max-width: 290px;
+        border-radius: 24px;
+      }
+
+      .notice {
+        background: #e7f6f0;
+        border: 1px solid #b7dfd1;
+        border-radius: 22px;
+        padding: 1.25rem;
+        margin: 1.5rem 0;
+      }
+
+      .steps {
+        counter-reset: step;
+        display: grid;
+        gap: 1rem;
+        margin: 2rem 0;
+      }
+
+      .step {
+        background: #ffffff;
+        border-radius: 22px;
+        padding: 1.25rem;
+        box-shadow: 0 12px 32px rgba(12, 55, 47, 0.08);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav">
+        <a class="brand" href="index.html" aria-label="SpeakFit home">
+          <img src="assets/logo.png" alt="" />
+          <span>SpeakFit</span>
+        </a>
+        <div class="nav-links">
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="support.html">Support</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Foreground service demonstration</p>
+          <h1>How SpeakFit uses microphone foreground service</h1>
+          <p>
+            SpeakFit uses microphone access only when the user turns on tracking. The foreground
+            service processes microphone levels on-device to detect speaking activity and updates
+            local communication statistics. No raw audio, conversations, or transcripts are saved.
+          </p>
+        </div>
+      </section>
+
+      <section class="notice">
+        <h2>Privacy behavior</h2>
+        <p>
+          Audio is processed on-device only. SpeakFit stores calculated statistics such as speaking
+          time, estimated words, sessions, and daily insight counts. It does not upload microphone
+          data and does not write temporary PCM/audio buffers to disk.
+        </p>
+      </section>
+
+      <section>
+        <h2>User-visible foreground tracking flow</h2>
+        <div class="steps">
+          <div class="step">
+            <h3>1. User enables tracking</h3>
+            <p>
+              The user controls tracking from the app. Tracking is not hidden, and the app explains
+              that microphone data is processed privately on the device.
+            </p>
+          </div>
+          <div class="step">
+            <h3>2. Foreground service starts</h3>
+            <p>
+              While tracking is active, Android shows a persistent foreground-service notification.
+              The user can return to SpeakFit and stop tracking at any time.
+            </p>
+          </div>
+          <div class="step">
+            <h3>3. Only statistics are stored</h3>
+            <p>
+              SpeakFit calculates speech activity, estimated words, sessions, and local insight
+              counts. Audio buffers are discarded after processing.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>App screens</h2>
+        <div class="demo-grid">
+          <figure class="demo-shot">
+            <img src="assets/fgs-dashboard.png" alt="SpeakFit dashboard showing daily speaking activity" />
+            <figcaption>Dashboard with live voice activity stats</figcaption>
+          </figure>
+          <figure class="demo-shot">
+            <img src="assets/fgs-insights.png" alt="SpeakFit local communication insight screen" />
+            <figcaption>Local mood and language insight counts</figcaption>
+          </figure>
+          <figure class="demo-shot">
+            <img src="assets/fgs-privacy.png" alt="SpeakFit privacy screen saying no conversations are saved" />
+            <figcaption>Privacy-first copy shown to users</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 SpeakFit. No conversations saved. Processed privately on your device.</p>
+    </footer>
+  </body>
+</html>
